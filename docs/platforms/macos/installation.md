@@ -6,13 +6,13 @@
 
 PyAutoGUI2 on MacOS uses **PyObjC** to interact with Quartz Event Services and AppKit, providing native integration with MacOS's Accessibility API.
 
-**Supported versions:** MacOS 12 (Monterey) or later (MacOS 13+ recommended)
+**Supported versions:** MacOS 10.13 or later
 
 ---
 
 ## System Requirements
 
-- **OS:** MacOS 12 (Monterey) or later
+- **OS:** MacOS 10.13 or later
 - **Python:** 3.10+
 - **Architecture:** Intel (x86_64) and Apple Silicon (arm64)
 
@@ -24,10 +24,10 @@ PyAutoGUI2 on MacOS uses **PyObjC** to interact with Quartz Event Services and A
 
 PyAutoGUI2 on MacOS requires **PyObjC**, which is installed automatically as a dependency:
 
-**Not yet available**
+**Not yet available on PyPI.** Install from the GitHub repository in the meantime:
 
 ```bash
-pip install pyautogui2
+pip install git+https://github.com/D4m13n-contrib/pyautogui2.git
 ```
 
 No manual system-level installation is required.
@@ -44,7 +44,7 @@ After installation, verify your setup:
 pyautogui2-verify
 ```
 
-See [Installation Guide — Verification](../../get-started/installation.md#verification) for details.
+See [Installation Guide — Verify Your Installation](../../get-started/installation.md#verify-your-installation) for details.
 
 ---
 

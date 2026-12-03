@@ -105,8 +105,9 @@ PAUSE_OSAL_DURATION: float = 0.02
 FAILSAFE: bool = True
 ```
 
-When enabled, moving the mouse to the **top-left corner of the screen** `(0, 0)`
-raises a `FailSafeException`, immediately stopping the script.
+When enabled, moving the mouse to **one of the four screen corners** (top-left,
+top-right, bottom-left or bottom-right) raises a `FailSafeException`, immediately
+stopping the script.
 
 This is a safety mechanism to regain control when automation runs away.
 

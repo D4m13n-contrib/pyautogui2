@@ -86,25 +86,36 @@ toolbar = pag.screen.screenshot(region=(0, 0, 1920, 40))
 
 ## Image Location
 
-Image location finds where a reference image appears on screen. This is the primary way to locate UI elements (buttons, icons, text fields) without hardcoding coordinates.
+Image location finds where a reference image appears in another image. Use
+`locate_on_screen()` to search the current screen, and `locate()` to search
+inside an image you already have.
+
+### Searching the Screen
 
 ```python
-# Returns a Box(left, top, width, height) or None if not found
-box = pag.screen.locate("button.png")
+# Returns a Box(left, top, width, height) when found
+box = pag.screen.locate_on_screen("button.png")
 
 if box is not None:
     # Get the center of the matched region
     center = pag.screen.center(box)
     pag.pointer.click(center.x, center.y)
+
+# Shortcut: get the center point directly
+center = pag.screen.locate_center_on_screen("button.png")
+if center is not None:
+    pag.pointer.click(center.x, center.y)
 ```
 
-> **Note:** `locate()` raises `ImageNotFoundException` if the image is not found and no default is provided. Always check for `None` or handle the exception.
+> **Note:** `locate_on_screen()` raises `ImageNotFoundException` when the image is
+> not found (a backend may also report no match by returning `None`). Handle the
+> exception or check the result before using it.
 
 ### Finding Multiple Elements
 
 ```python
-# Returns a generator of all matching Box regions
-for box in pag.screen.locate_all("icon.png"):
+# Returns an iterable of all matching Box regions on screen
+for box in pag.screen.locate_all_on_screen("icon.png"):
     center = pag.screen.center(box)
     print(f"Found at: {center}")
 ```
@@ -115,7 +126,7 @@ By default, matching is exact (pixel-perfect). If the UI has slight rendering di
 
 ```python
 # Requires OpenCV: pip install opencv-python
-box = pag.screen.locate("button.png", confidence=0.9)  # 90% similarity threshold
+box = pag.screen.locate_on_screen("button.png", confidence=0.9)  # 90% similarity threshold
 ```
 
 > **OpenCV required:** the `confidence` parameter is only available if `opencv-python` is installed. Without it, passing `confidence` raises an error.
@@ -140,19 +151,21 @@ Restrict the search to a portion of the screen to improve performance:
 
 ```python
 # Only search in the top-left 800x600 area
-box = pag.screen.locate("save_icon.png", region=(0, 0, 800, 600))
+box = pag.screen.locate_on_screen("save_icon.png", region=(0, 0, 800, 600))
 ```
 
 ### Searching Within a Screenshot
 
-You can search inside an already-captured image instead of taking a new screenshot:
+You can search inside an already-captured image instead of taking a new screenshot.
+`locate(needle_image, haystack_image)` takes **two positional arguments**: the
+template and the image to search in.
 
 ```python
 img = pag.screen.screenshot()
-box = pag.screen.locate("checkbox.png", haystack=img)
+box = pag.screen.locate("checkbox.png", img)
 ```
 
-This is useful when you need to perform multiple searches on the same frame without re-capturing the screen each time.
+This is useful when you need to perform multiple searches on the same frame without re-capturing the screen each time. The returned `Box` coordinates are **relative to `img`**, not to the screen.
 
 ### Performance notes
 
@@ -232,12 +245,12 @@ if window is not None:
 
 **Save screenshots when debugging image location**
 
-If `locate()` returns `None` unexpectedly, capture and inspect the actual screen state:
+If `locate_on_screen()` returns no match unexpectedly, capture and inspect the actual screen state:
 
 ```python
 img = pag.screen.screenshot()
 img.save("debug.png")  # Open this to see what PyAutoGUI2 actually sees
-box = pag.screen.locate("button.png", haystack=img)
+box = pag.screen.locate("button.png", img)
 ```
 
 **Prefer region searches for performance**
@@ -246,10 +259,10 @@ Full-screen searches are slow on large displays. Narrow the region whenever poss
 
 ```python
 # Slower
-box = pag.screen.locate("ok_button.png")
+box = pag.screen.locate_on_screen("ok_button.png")
 
 # Faster
-box = pag.screen.locate("ok_button.png", region=(600, 400, 800, 300))
+box = pag.screen.locate_on_screen("ok_button.png", region=(600, 400, 800, 300))
 ```
 
 **Use `confidence` only when needed**
@@ -262,16 +275,16 @@ Fuzzy matching is slower than exact matching. Start with exact matching, then ad
 img = pag.screen.screenshot()
 
 # Multiple searches on the same frame
-play_btn = pag.screen.locate("play.png", haystack=img)
-pause_btn = pag.screen.locate("pause.png", haystack=img)
-stop_btn = pag.screen.locate("stop.png", haystack=img)
+play_btn = pag.screen.locate("play.png", img)
+pause_btn = pag.screen.locate("pause.png", img)
+stop_btn = pag.screen.locate("stop.png", img)
 ```
 
 ---
 
 ## Common Pitfalls
 
-**`locate()` returns `None` or raises `ImageNotFoundException`**
+**`locate_on_screen()` finds nothing or raises `ImageNotFoundException`**
 
 - The reference image was captured at a different screen resolution or DPI
 - The UI element is partially off-screen or obscured
@@ -280,7 +293,11 @@ stop_btn = pag.screen.locate("stop.png", haystack=img)
 
 **Coordinates are off after a screenshot**
 
-`screenshot(region=...)` returns an image whose internal coordinates start at `(0, 0)`. The `Box` returned by `locate()` uses **screen coordinates**, not region-relative ones — no manual offset needed.
+`screenshot(region=...)` returns an image whose internal coordinates start at `(0, 0)`.
+`pag.screen.locate_on_screen()` returns `Box` coordinates in **screen** space,
+so no manual offset is needed. By contrast, `pag.screen.locate(needle, haystack)`
+returns coordinates **relative to the haystack image** — add the region offset
+yourself if you need screen coordinates.
 
 **Window management raises an error on Linux**
 

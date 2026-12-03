@@ -53,7 +53,7 @@ pag.pointer.move_to(500, 300, duration=0.5)  # glides over 500ms
 pag.keyboard.write("Hello, world!")
 
 # Press a single key
-pag.keyboard.press("enter")
+pag.keyboard.press_key("enter")
 
 # Keyboard shortcut
 pag.keyboard.hotkey("ctrl", "c")  # Copy
@@ -76,10 +76,10 @@ pos = pag.pointer.get_position()
 color = pag.screen.pixel(pos.x, pos.y)
 print(f"Pixel at {pos}: RGB{color}")  # e.g. Pixel at Point(742, 451): RGB(30, 30, 30)
 
-# Find an image on screen and click it
-location = pag.screen.locate_on_screen("button.png")
-if location:
-    pag.pointer.click(location.x, location.y)
+# Find an image on screen and click its center
+center = pag.screen.locate_center_on_screen("button.png")
+if center:
+    pag.pointer.click(center.x, center.y)
 ```
 
 📖 [Full Screen Guide →](../guides/screen.md)
@@ -122,7 +122,7 @@ print(f"Cursor is at {pos}, pixel color: RGB{color}")
 # Move, type, done
 pag.pointer.click(500, 300)
 pag.keyboard.write("Automated with PyAutoGUI2")
-pag.keyboard.press("enter")
+pag.keyboard.press_key("enter")
 ```
 
 ---
@@ -137,4 +137,4 @@ You've covered the basics. Here's where to go depending on what you want to do:
 | Type text or use shortcuts | [Keyboard Guide](../guides/keyboard.md) |
 | Capture or search the screen | [Screen Guide](../guides/screen.md) |
 | Show popups and prompts | [Dialogs Guide](../guides/dialogs.md) |
-| Understand how it all works | [Architecture Overview](../architecture/overview.md) |
+| Understand how it all works | [OSAL Internals](../internals/osal.md) |

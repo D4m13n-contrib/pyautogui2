@@ -27,10 +27,11 @@ the most common desktop environments (GNOME, KDE, XFCE, and others).
 
 ## Installation
 
-**Not yet available**
+**Not yet available on PyPI.** The code is versioned 1.0.0 but has not been published yet;
+install it from the GitHub repository in the meantime:
 
 ```bash
-pip install pyautogui2
+pip install git+https://github.com/D4m13n-contrib/pyautogui2.git
 ```
 
 Depending on your display server and desktop environment, additional dependencies may be required.
@@ -57,7 +58,7 @@ See [X11 — Specifics and Limitations](x11.md) for more details.
 ### Wayland
 
 Wayland does not expose a unified input API. PyAutoGUI2 uses **UInput** (Linux kernel input
-subsystem) for mouse and keyboard simulation.
+subsystem, accessed through `evdev`) for mouse and keyboard simulation.
 
 > **Compositor communication:** On Wayland, PyAutoGUI2 needs to query the compositor to retrieve
 > three pieces of information: **pointer position**, **screen size**, and **keyboard layout**.
@@ -91,7 +92,7 @@ Uses `gsettings` commands.
 
 No additional dependency is required.
 
-Reads `~/.config/kcminputrc` configuraiton file.
+Reads `~/.config/kcminputrc` configuration file.
 
 ---
 
@@ -127,7 +128,7 @@ After installation, verify your setup:
 pyautogui2-verify
 ```
 
-See [Installation Guide — Verification](../../get-started/installation.md#verification) for
+See [Installation Guide — Verify Your Installation](../../get-started/installation.md#verify-your-installation) for
 details.
 
 ---
@@ -190,8 +191,8 @@ echo $XMODIFIERS
 
 ### "Permission denied: /dev/uinput"
 
-UInput permissions are not correctly configured. Follow the [UInput setup](#wayland) steps
-above, then log out and back in.
+UInput permissions are not correctly configured. Follow the
+[UInput setup](wayland.md#uinput) steps, then log out and back in.
 
 ---
 
@@ -209,7 +210,7 @@ python -c "import Xlib; print('python-xlib OK')"
 ### GNOME Shell extension not working (Wayland)
 
 The extension may not be installed or enabled. See
-[Wayland — GNOME Shell Extension](wayland.md#gnome-shell).
+[Wayland — GNOME Shell Extension](wayland.md#gnome-shell-extension).
 
 ---
 

@@ -5,6 +5,10 @@ All notable changes to PyAutoGUI2 will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+> **Status:** version 1.0.0 is prepared but has not been published on PyPI yet.
+> Until release, install the package from the GitHub repository (see the
+> [Installation Guide](docs/get-started/installation.md)).
+
 ## [1.0.0] - 2026-01-02
 
 ### Initial Release - Complete Rewrite
@@ -14,7 +18,7 @@ PyAutoGUI2 is a complete rewrite of the original PyAutoGUI library with a modern
 #### Added
 - **Modern OOP Architecture**: Complete rewrite using object-oriented programming principles
 - **OSAL (OS Abstraction Layer)**: Modular platform abstraction for better maintainability
-- **Full Wayland Support**: Native support for Wayland via GNOME Shell extension
+- **Full Wayland Support**: Native support for Wayland via UInput (`evdev`) and a GNOME Shell extension
 - **Multi-Desktop Linux Support**: Support for GNOME, KDE, XFCE, and other desktop environments
 - **Type Hints**: Full type annotations for better IDE support and code quality
 - **Improved Error Handling**: Better exception handling and error messages

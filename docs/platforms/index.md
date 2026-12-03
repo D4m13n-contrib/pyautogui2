@@ -32,7 +32,7 @@ PyAutoGUI2 runs on **Windows**, **MacOS**, and **Linux**. This page summarizes w
 
 ## MacOS
 
-- **Supported versions:** MacOS 11 (Big Sur) and later
+- **Supported versions:** MacOS 10.13 and later
 - **Dependencies:** none beyond the base package
 - **Permissions required:** Accessibility access must be granted manually — see the installation guide for details
 - **Installation guide:** [MacOS installation](macos/installation.md)
@@ -81,7 +81,9 @@ On Wayland, applications cannot access pointer position or keyboard layout infor
 - Active keyboard layout
 - Connected screen sizes and positions
 
-> **Note:** Screen capture is handled independently by [pyscreeze](https://github.com/asweigart/pyscreeze) and does not require the extension.
+Input events are injected through the Linux UInput subsystem via `evdev`; see the [Wayland architecture](linux/wayland.md) for details.
+
+> **Note:** Screen capture is handled independently by [xdg-desktop-portal](https://flatpak.github.io/xdg-desktop-portal/) and does not require the extension.
 
 - **Installation guide:** [Linux / Wayland](linux/wayland.md)
 
@@ -103,4 +105,4 @@ On Wayland, applications cannot access pointer position or keyboard layout infor
 | Native dialogs | ✅ | ✅ | ✅ | ✅ |
 
 **¹** Requires the PyAutoGUI2 GNOME Shell extension — see [Linux / Wayland](linux/wayland.md).
-**²** Uses `pygetwindow` that not supports Linux.
+**²** Uses `pygetwindow`, which does not support Linux.

@@ -41,6 +41,7 @@ Feature requests are not guaranteed to be implemented, but all suggestions are r
 
 ```bash
 # Fork the repository on GitHub, then clone your fork
+# Replace <your-username> with your GitHub handle
 git clone https://github.com/<your-username>/pyautogui2.git
 cd pyautogui2
 
@@ -75,20 +76,26 @@ pip install -e ".[dev]"
 ### 3.3 Run the Test Suite
 
 ```bash
-# Run all tests with coverage
-pytest --cov=pyautogui2 --cov-report=term-missing
+# Local functional run on a real desktop (includes real-system tests)
+pytest
+
+# CI-equivalent coverage run (real-system tests excluded)
+pytest -m "not real" --cov=pyautogui2 --cov-report=term-missing
 
 # Run a specific test file
-pytest tests/test_pointer.py
+pytest tests/test_controller/test_pointer.py
 
 # Run a specific test
-pytest tests/test_pointer.py::TestPointerController::test_click
+pytest tests/test_controller/test_pointer.py::TestPointerController::test_click
 ```
 
-The coverage target is **100%**. Any pull request that reduces coverage will not be merged.
+The CI coverage job runs with `-m "not real"` and enforces **100% coverage** on the
+measured source, with the exclusions configured in `pyproject.toml`. Any pull request
+that reduces coverage in that run will not be merged.
 
-> Tests must not perform real mouse, keyboard, or screen operations.
+> Unit tests must not perform real mouse, keyboard, or screen operations.
 > Use the mocks provided in `tests/mocks/` and fixtures in `tests/fixtures/`.
+> Real-system tests belong in `tests/test_integration/` and are tagged `@pytest.mark.real`.
 
 ---
 
@@ -98,9 +105,9 @@ PyAutoGUI2 enforces strict code quality checks. Before submitting, make sure you
 
 | Tool | Purpose | Config |
 |---|---|---|
-| **mypy** | Static type checking (strict mode) | `mypy.ini` |
-| **ruff** | Linting and formatting | `ruff.toml` |
-| **pytest** | Tests + coverage | `pytest.ini` |
+| **mypy** | Static type checking (configured checks) | `pyproject.toml` |
+| **ruff** | Linting and formatting | `pyproject.toml` |
+| **pytest** | Tests + coverage | `pyproject.toml` |
 
 ```bash
 mypy src/
@@ -145,7 +152,8 @@ A proper static site build is planned for a future release.
    ```bash
    mypy src/
    ruff check src/ tests/
-   pytest --cov=pyautogui2
+   pytest
+   pytest -m "not real" --cov=pyautogui2 --cov-fail-under=100
    ```
 
 3. **Open the pull request** against the `main` branch with:

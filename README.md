@@ -7,7 +7,7 @@
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![Checked with mypy](https://www.mypy-lang.org/static/mypy_badge.svg)](https://mypy-lang.org/)
 
-**PyAutoGUI2** is a modern, cross-platform GUI automation library for Python — a complete rewrite of [PyAutoGUI](https://github.com/asweigart/pyautogui) with a clean object-oriented architecture, strict typing, and native Wayland support.
+**PyAutoGUI2** is a modern, cross-platform GUI automation library for Python — a complete rewrite of [PyAutoGUI](https://github.com/asweigart/pyautogui) with a clean object-oriented architecture, type hints, and native Wayland support.
 
 ---
 
@@ -16,20 +16,20 @@
 - 🖱️ **Mouse control** — move, click, drag, scroll
 - ⌨️ **Keyboard control** — type text, press keys, hotkeys
 - 📸 **Screen capture** — screenshots, image location, pixel reading
-- 🪟 **Window management** — find, focus, resize windows
-- 🐧 **Linux** — X11 (Xlib) and Wayland (UInput + compositor)
+- 🪟 **Window management** — find, focus, resize windows (Windows/MacOS only; see [Platform Support](docs/platforms/index.md))
+- 🐧 **Linux** — X11 (Xlib) and Wayland (UInput via `evdev`, plus a compositor backend)
 - 🪟 **Windows** — native Win32 API
 - 🍎 **MacOS** — native Quartz/Cocoa
-- 🎯 **Fully typed** — mypy strict, IDE-friendly
+- 🎯 **Type hints** — typed public API, checked with mypy in CI, IDE-friendly
 
 ---
 
 ## 📦 Installation
 
-**Not yet available**
+**Not yet available on PyPI.** The code is versioned 1.0.0 but has not been published yet; install it from the GitHub repository in the meantime:
 
 ```bash
-pip install pyautogui2
+pip install git+https://github.com/D4m13n-contrib/pyautogui2.git
 ```
 
 > **Linux + Wayland (GNOME)?** An additional setup step is required.  
@@ -65,12 +65,12 @@ pag.keyboard.hotkey("ctrl", "s")
 |---|---|
 | 📖 [Full Documentation](docs/index.md) | Full documentation |
 | 🚀 [Quick Start](docs/get-started/quickstart.md) | Get up and running in 5 minutes |
-| ⚙️ [API Reference](docs/api/) | Full API documentation |
+| 🧩 [Controller Guides](docs/index.md#guides) | Pointer, keyboard, screen, dialogs, settings, types and tweening APIs |
 | 🐧 [Linux Guide](docs/platforms/linux/installation.md) | X11 & Wayland setup |
 | 🪟 [Windows Guide](docs/platforms/windows/installation.md) | Windows setup |
 | 🍎 [MacOS Guide](docs/platforms/macos/installation.md) | MacOS setup |
 | 🔄 [Migration from v1](docs/get-started/migration-v1-v2.md) | Upgrading from PyAutoGUI 0.9.x |
-| 🏗️ [Architecture](docs/osal/) | Internals for contributors |
+| 🏗️ [Architecture](docs/internals/osal.md) | Internals for contributors |
 
 ---
 
@@ -84,7 +84,12 @@ Contributions are welcome. Please read the [contributing guide](docs/support/con
 git clone https://github.com/D4m13n-contrib/pyautogui2.git
 cd pyautogui2
 pip install -e ".[dev]"
+
+# Local functional run on a real desktop (includes real-system tests)
 pytest
+
+# CI-equivalent coverage run (excludes real-system tests)
+pytest -m "not real" --cov=pyautogui2 --cov-branch
 ```
 
 ---

@@ -116,9 +116,10 @@ which case place it earlier in the base tuple to give it precedence.
 
 After composition, the assembler verifies that all abstract methods declared in
 the `Abstract*` base class are concretely implemented in the final class. If any
-method is missing, a `TypeError` is raised at initialization time — not at the
-moment the method is first called. This means an unsupported or incomplete
-combination fails immediately and loudly, rather than silently at runtime.
+method is missing, a `PyAutoGUIException` is raised while the class is being
+composed (`osal/linux/__init__.py`) — not at the moment the method is first
+called. This means an unsupported or incomplete combination fails immediately
+and loudly, rather than silently at runtime.
 
 ---
 
@@ -132,8 +133,7 @@ combination fails immediately and loudly, rather than silently at runtime.
    the corresponding `Abstract*` class. Implement only the methods that differ
    from the base or other Parts — leave the rest to MRO resolution.
 3. Register the new desktop in `osal/linux/desktops/__init__.py` by adding a
-   branch to `_detect_desktop()` and returning the new Parts from
-   `get_desktop_osal_parts()`.
+   branch to `get_desktop_osal_parts()` that returns the new Parts.
 
 ### Adding a new Display Server
 

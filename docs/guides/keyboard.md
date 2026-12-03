@@ -150,7 +150,8 @@ explicitly when you want to type a specific Unicode character regardless of what
 
 ## Key Names Reference
 
-PyAutoGUI2 uses canonical key names as strings. Key names are **case-insensitive**.
+PyAutoGUI2 uses canonical key names as strings. Multi-character names must be written in
+**lowercase** (`"enter"`, not `"ENTER"`); single printable characters keep their case.
 
 ### Modifier Keys
 
@@ -159,8 +160,13 @@ PyAutoGUI2 uses canonical key names as strings. Key names are **case-insensitive
 | `"ctrl"` | Control |
 | `"shift"` | Shift |
 | `"alt"` | Alt / Option (MacOS) |
-| `"meta"` | Windows key / Command (MacOS) / Super (Linux) |
+| `"win"`, `"super"`, `"meta"` | Windows key / Super (Linux) / Command (MacOS) |
+| `"command"` | Command (MacOS only; alias for `"win"` there) |
 | `"altgr"` | AltGr (Right Alt) |
+
+> `"win"`, `"super"`, and `"meta"` are aliases. On Linux they target the Super/Meta key;
+> on Windows the Windows key; on MacOS the Command key. `"winleft"`/`"winright"` target the
+> left/right variants where the platform exposes them.
 
 ### Navigation Keys
 
@@ -196,9 +202,10 @@ PyAutoGUI2 uses canonical key names as strings. Key names are **case-insensitive
 | Key name | Description |
 |----------|-------------|
 | `"num0"` – `"num9"` | Numpad digits |
-| `"numdecimal"` | Numpad `.` |
-| `"numadd"`, `"numsub"`, `"nummul"`, `"numdiv"` | Numpad operators |
-| `"numenter"` | Numpad Enter |
+| `"decimal"` | Numpad `.` |
+| `"add"`, `"subtract"`, `"multiply"`, `"divide"` | Numpad operators |
+
+Numpad Enter has no separate name; use `"enter"`.
 
 ### Single Characters
 
@@ -209,6 +216,26 @@ pag.keyboard.press_key("a")
 pag.keyboard.press_key("A")  # Equivalent to Shift+a
 pag.keyboard.press_key("!")
 ```
+
+### Complete key name list
+
+The tables above cover the most common keys. The authoritative list is
+`KeyboardController.KEY_NAMES` in
+[`controllers/keyboard.py`](../../src/pyautogui2/controllers/keyboard.py). It is reproduced
+below, grouped for readability; single printable characters are also accepted (see above).
+
+| Group | Key names |
+|-------|-----------|
+| Whitespace | `"\t"`, `"\n"`, `"\r"`, `" "` |
+| Modifiers | `alt`, `altgr`, `altleft`, `altright`, `command`, `ctrl`, `ctrlleft`, `ctrlright`, `meta`, `option`, `optionleft`, `optionright`, `shift`, `shiftleft`, `shiftright`, `super`, `win`, `winleft`, `winright` |
+| Navigation | `down`, `end`, `home`, `left`, `pagedown`, `pageup`, `pgdn`, `pgup`, `right`, `tab`, `up` |
+| Editing / action | `apps`, `backspace`, `capslock`, `clear`, `del`, `delete`, `enter`, `esc`, `escape`, `execute`, `fn`, `help`, `insert`, `numlock`, `pause`, `print`, `printscreen`, `prntscrn`, `prtsc`, `prtscr`, `return`, `scrolllock`, `select`, `sleep`, `space`, `stop` |
+| Function | `f1` – `f24` |
+| Numpad | `num0` – `num9`, `add`, `decimal`, `divide`, `multiply`, `separator`, `subtract` |
+| Media / browser | `browserback`, `browserfavorites`, `browserforward`, `browserhome`, `browserrefresh`, `browsersearch`, `browserstop`, `launchapp1`, `launchapp2`, `launchmail`, `launchmediaselect`, `nexttrack`, `playpause`, `prevtrack`, `volumedown`, `volumemute`, `volumeup` |
+| IME / international | `accept`, `convert`, `final`, `hanguel`, `hangul`, `hanja`, `junja`, `kana`, `kanji`, `modechange`, `nonconvert`, `yen` |
+
+> Keep this table in sync with `KEY_NAMES` when adding a new key name.
 
 ---
 
@@ -281,4 +308,3 @@ is not supported, `write()` will still work for characters that have a Unicode f
 - [Screen Capture](screen.md) — screenshots and image location
 - [Settings Guide](settings.md) — `PAUSE`, and global configuration
 - [Platform Installation Guides](../platforms/index.md) — supported layouts per platform
-```

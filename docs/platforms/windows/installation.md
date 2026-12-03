@@ -26,10 +26,10 @@ PyAutoGUI2 on Windows has **no external system dependencies**. The required DLLs
 
 ### Python Package
 
-**Not yet available**
+**Not yet available on PyPI.** Install from the GitHub repository in the meantime:
 
 ```bash
-pip install pyautogui2
+pip install git+https://github.com/D4m13n-contrib/pyautogui2.git
 ```
 
 See the [Installation Guide](../../get-started/installation.md) for detailed instructions.
@@ -44,7 +44,7 @@ After installation, verify your setup:
 pyautogui2-verify
 ```
 
-See [Installation Guide — Verification](../../get-started/installation.md#verification) for details.
+See [Installation Guide — Verify Your Installation](../../get-started/installation.md#verify-your-installation) for details.
 
 ---
 

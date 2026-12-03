@@ -24,15 +24,15 @@ ImportError: No module named 'pyautogui2'
 
 **Fix:**
 
-**Not yet available**
+**Not yet available on PyPI.** Install from the GitHub repository in the meantime:
 
 ```bash
-pip install pyautogui2
+pip install git+https://github.com/D4m13n-contrib/pyautogui2.git
 ```
 
 If you use multiple Python versions or virtual environments, make sure you're installing into the right one:
 ```bash
-python -m pip install pyautogui2   # use the exact Python you run scripts with
+python -m pip install git+https://github.com/D4m13n-contrib/pyautogui2.git
 ```
 
 ---
@@ -101,11 +101,14 @@ python -m pip install pyautogui2   # use the exact Python you run scripts with
 **Cause:** Coordinates are always expressed in the global screen space (origin at top-left of the primary monitor). Secondary monitors have offsets.
 
 **Fix:**
+
+PyAutoGUI2 does not expose a display-enumeration API. Check the primary and total
+screen sizes, then use your OS display settings (or a platform utility) to inspect
+individual monitor offsets:
+
 ```python
-# Check the size and position of each display
-displays = pag.screen.get_displays()
-for d in displays:
-    print(d)  # Shows position and resolution of each display
+print(pag.screen.get_size())      # Primary screen
+print(pag.screen.get_size_max())  # Total size across all monitors
 ```
 
 > See [Platform Guides](../platforms/index.md) for known DPI scaling issues per OS.
@@ -273,7 +276,7 @@ pag.FAILSAFE = False  # ⚠️ Not recommended for long-running scripts
 
 **Symptom:** Your script runs too fast and actions are missed by the target application.
 
-**Cause:** By default, there is no automatic pause between PyAutoGUI2 calls. Some applications need time to react.
+**Cause:** By default, a short pause (0.1 s) is inserted after each controller-level call. Some applications need a longer delay to react.
 
 **Fix (per call):** Use `time.sleep()` between calls:
 

@@ -168,7 +168,7 @@ pag.pointer.click(button=ButtonName.SECONDARY)  # Right on most systems
 
 ## Internal Types
 
-Additional lower-level types (`Coord`, `Coords`, `ArgCoordX`, `ArgCoordY`, etc.) are used internally by PyAutoGUI2. You do not need them for normal usage — they are documented in the [contributor documentation](../support/contributing.md).
+Additional lower-level types (`Coord`, `OptionalCoord`, `Coords`, `CoordsRect`, `ArgCoordX`, `ArgCoordY`, etc.) are used internally by PyAutoGUI2. You do not need them for normal usage; `Coords` and `CoordsRect` are accepted by pointer methods (see the [Pointer Guide](pointer.md#coordinate-formats)).
 
 ---
 

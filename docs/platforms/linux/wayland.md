@@ -91,12 +91,12 @@ sudo dnf install python3-evdev         # Fedora
 sudo pacman -S python-evdev            # Arch
 ```
 
-> **Note:** python-evdev is a regular dependency of PyAutoGUI2, so
-> `pip install pyautogui2` already installs it. The system packages above are
-> only an alternative for distributions where building from source is not
-> desired. Beware of the naming: the package is called **`evdev`** on PyPI
-> (`pip install evdev`), but distribution packages use the usual Python
-> prefix (`python3-evdev` on Debian/Ubuntu/Fedora, `python-evdev` on Arch).
+> **Note:** `evdev` is a declared dependency of PyAutoGUI2, so installing the
+> package installs it as well. The system packages above are only an alternative
+> for distributions where building from source is not desired. Beware of the
+> naming: the package is called **`evdev`** on PyPI (`pip install evdev`), but
+> distribution packages use the usual Python prefix (`python3-evdev` on
+> Debian/Ubuntu/Fedora, `python-evdev` on Arch).
 
 **2. Load the kernel module**
 
@@ -111,7 +111,9 @@ echo "uinput" | sudo tee /etc/modules-load.d/uinput.conf
 **3. Grant access to `/dev/uinput`**
 
 By default, `/dev/uinput` is only accessible to root. Add your user to the
-`uinput` group:
+`uinput` group. The group is not created automatically by the kernel module or
+by the `evdev` package on most distributions; `groupadd -f` creates it only if
+it is missing, so the command is safe to run unconditionally:
 
 ```bash
 sudo groupadd -f uinput
@@ -123,7 +125,8 @@ sudo usermod -aG uinput $USER
 
 **4. Add a udev rule**
 
-Instead of relying solely on group membership, add a persistent udev rule:
+To make the device group ownership and permissions persistent, add a udev rule
+(the `uinput` group must already exist):
 
 ```bash
 echo 'KERNEL=="uinput", GROUP="uinput", MODE="0660"' \
@@ -156,12 +159,16 @@ screen layout, and keyboard layout over D-Bus.
 **1. Install the extension**
 
 ```bash
-pyautogui2-install-gnome-extension
+pyautogui2-install-wayland-gnomeshell-extension
 ```
 
-This copies the extension files to `~/.local/share/gnome-shell/extensions/`.
+This copies the extension files to `~/.local/share/gnome-shell/extensions/` and
+enables the extension.
 
-**2. Enable the extension**
+**2. Check that the extension is enabled**
+
+The installer enables the extension automatically. If you installed it manually,
+enable it with:
 
 ```bash
 gnome-extensions enable gnome-wayland@pyautogui.org
@@ -242,7 +249,7 @@ Click **Allow** to grant permission. This dialog appears only once.
 
 **UInput requires kernel-level access**
 
-Writing to `/dev/uinput` requires the `input` group membership or equivalent
+Writing to `/dev/uinput` requires `uinput` group membership or equivalent
 permissions. This is a deliberate Linux security boundary — there is no way
 around it without elevated privileges.
 
@@ -284,8 +291,9 @@ ls -la /dev/uinput
 # Check group membership
 groups $USER
 
-# If 'input' is missing, add yourself and re-login
-sudo usermod -aG input $USER
+# If 'uinput' is missing, create it (if needed), add yourself and re-login
+sudo groupadd -f uinput
+sudo usermod -aG uinput $USER
 ```
 
 ---
@@ -308,7 +316,7 @@ gnome-extensions list --enabled | grep pyautogui
 If the extension does not appear, re-run the installation:
 
 ```bash
-pyautogui2-install-gnome-extension
+pyautogui2-install-wayland-gnomeshell-extension
 gnome-extensions enable gnome-wayland@pyautogui.org
 ```
 

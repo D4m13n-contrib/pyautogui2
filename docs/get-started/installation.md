@@ -19,13 +19,10 @@
 pip install git+https://github.com/D4m13n-contrib/pyautogui2.git
 ```
 
-### From PyPI
+### From PyPI (not yet available)
 
-**Not yet available**
-
-```bash
-pip install pyautogui2
-```
+`pip install pyautogui2` will work once the package is published. Until then,
+use the GitHub command above.
 
 ---
 

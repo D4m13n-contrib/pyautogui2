@@ -47,21 +47,22 @@ structure (`_char_map`) built at initialization from the active layout.
 supported layouts. Its structure is:
 
 ```python
-KEYBOARD_MAPPINGS: dict[str, dict[str, list[str]]] = {
+KEYBOARD_MAPPINGS: dict[str, dict[str, str]] = {
     "QWERTY": {
-        "_":          [...],  # base layer              — no modifier
-        "shift":      [...],  # Shift layer
-        "altgr":      [...],  # AltGr layer
-        "shift_altgr":[...],  # Shift + AltGr layer
+        "_":          "`1234567890-=qwertyuiop...",  # base layer — no modifier
+        "shift":      "~!@#$%^&*()_+QWERTYUIOP...",  # Shift layer
+        "altgr":      "",                            # AltGr layer — not defined by the QWERTY layout
+        "shift_altgr":"",                            # Shift + AltGr layer — not defined by the QWERTY layout
     },
     "AZERTY": { ... },
     "QWERTZ": { ... },
 }
 ```
 
-Each list contains **one string per physical key**, in keyboard order
-(row by row, left to right). The four lists are aligned: index `N` in `_`,
-`shift`, `altgr`, and `shift_altgr` all refer to the same physical key.
+Each layer is a **single string** where each character corresponds to one
+physical key, in keyboard order (row by row, left to right). The four strings are
+aligned: index `N` in `_`, `shift`, `altgr`, and `shift_altgr` all refer to the
+same physical key.
 
 ### Reading an entry
 
@@ -75,9 +76,10 @@ For AZERTY, the `<` and `>` characters are only reachable via Shift+AltGr:
 | N | `z` | `Z` | `«` | `<` |
 | N+1 | `w` | `W` | `ł` | `>` |
 
-> **Empty entries:** Use an empty string `""` for any key/layer combination
-> that produces no character. A layer list can be entirely empty (`[]`) if
-> the layout does not use that modifier at all — `setup_postinit()` skips it.
+> **Empty entries:** Use an empty string `""` for any key/layer position
+> that produces no character. A whole layer is empty when the layout family does
+> not define that modifier at all (for example the AltGr layers of QWERTY) —
+> `setup_postinit()` skips such layers.
 
 ---
 
@@ -200,8 +202,8 @@ a dead key (e.g. `^` on some layouts), `press_key()` also routes through
 To add support for a new keyboard layout:
 
 1. **Add the layout family** to `KEYBOARD_MAPPINGS` in `controllers/keyboard.py`,
-   following the existing structure (four aligned lists: `_`, `shift`, `altgr`,
-   `shift_altgr`). Empty layers can be omitted or set to `[]`.
+   following the existing structure (four aligned strings: `_`, `shift`, `altgr`,
+   `shift_altgr`). Empty layers can be omitted or set to `""`.
 
 2. **Register the layout identifiers** for each platform in
    `utils/keyboard_layouts.py`, mapping OS-specific codes to the new family name.
@@ -209,7 +211,7 @@ To add support for a new keyboard layout:
 3. **Test** with `write()` on a machine (or VM) running the target layout, using
    the parametrized test suite in `tests/test_controller/test_keyboard.py`.
 
-> **`zip(..., strict=True)`** — every non-empty layer list must have exactly
+> **`zip(..., strict=True)`** — every non-empty layer string must have exactly
 > the same length as `base_keys`. A mismatch raises `ValueError` at
 > initialization time, not silently at runtime.
 

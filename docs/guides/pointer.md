@@ -12,7 +12,7 @@ Complete guide to controlling the mouse/pointer with PyAutoGUI2.
 - **Clicking** — all buttons, single/double/triple, with configurable intervals
 - **Dragging** — click-and-drag with optional animation
 - **Scrolling** — vertical and horizontal
-- **Flexible input** — coordinates, tuples, `Point` objects, or image filenames
+- **Flexible input** — coordinates, tuples, `Point`/`Coords` objects, regions, or image filenames
 
 ```python
 from pyautogui2 import PyAutoGUI
@@ -161,7 +161,7 @@ pag.pointer.drag_rel(200, 0, duration=0.5)
 
 ## Coordinate Formats
 
-All methods that accept coordinates support several input formats:
+Methods that accept absolute coordinates support several input formats:
 
 #### Two integers
 
@@ -169,14 +169,21 @@ All methods that accept coordinates support several input formats:
 pag.pointer.click(100, 200)
 ```
 
-#### Tuple or list
+#### Tuple
 
 ```python
 pag.pointer.click((100, 200))
-pag.pointer.click([100, 200])
+```
+
+A 4-element tuple is treated as a region `(left, top, width, height)` and its center is used:
+
+```python
+pag.pointer.click((100, 50, 200, 100))  # clicks at (200, 100)
 ```
 
 #### `Point` object
+
+`Point` is a `NamedTuple`, so it is also accepted where a 2-tuple is expected:
 
 ```python
 from pyautogui2.utils.types import Point
@@ -184,6 +191,20 @@ from pyautogui2.utils.types import Point
 pos = Point(100, 200)
 pag.pointer.click(pos)
 ```
+
+#### `Coords` object
+
+`Coords` is the internal dataclass used by the controller layer. It is accepted too:
+
+```python
+from pyautogui2.utils.types import Coords
+
+pag.pointer.click(Coords(100, 200))
+```
+
+> A plain Python `list` such as `[100, 200]` is **not** accepted by `click()` and the
+> other absolute-position methods — use a tuple, a `Point`, or a `Coords`. Relative helpers
+> such as `drag_rel()` do accept a list of offsets.
 
 #### Image filename
 
