@@ -176,18 +176,21 @@ class WaylandKeyboardPart(AbstractKeyboard):
                 "escape": (self._ecodes.KEY_ESC, ""),
                 "fn": (self._ecodes.KEY_FN, ""),
                 "help": (self._ecodes.KEY_HELP, ""),
+                "meta": (self._ecodes.KEY_LEFTMETA, ""),   # alias for win
+                "option": (self._ecodes.KEY_LEFTALT, ""),  # alias for alt
+                "optionleft": (self._ecodes.KEY_LEFTALT, ""),  # alias for altleft
+                "optionright": (self._ecodes.KEY_RIGHTALT, ""),  # alias for altright
                 "return": (self._ecodes.KEY_ENTER, ""),
                 "shift": (self._ecodes.KEY_LEFTSHIFT, ""),
                 "shiftleft": (self._ecodes.KEY_LEFTSHIFT, ""),
                 "shiftright": (self._ecodes.KEY_RIGHTSHIFT, ""),
                 "space": (self._ecodes.KEY_SPACE, ""),
+                "super": (self._ecodes.KEY_LEFTMETA, ""),  # alias for win
                 "tab": (self._ecodes.KEY_TAB, ""),
                 "win": (self._ecodes.KEY_LEFTMETA, ""),
                 "winleft": (self._ecodes.KEY_LEFTMETA, ""),
                 "winright": (self._ecodes.KEY_RIGHTMETA, ""),
-                "option": (self._ecodes.KEY_LEFTALT, ""),  # alias for alt
-                "optionleft": (self._ecodes.KEY_LEFTALT, ""),  # alias for altleft
-                "optionright": (self._ecodes.KEY_RIGHTALT, ""),  # alias for altright
+
                 # --- Navigation keys ---
                 "down": (self._ecodes.KEY_DOWN, ""),
                 "end": (self._ecodes.KEY_END, ""),
@@ -202,6 +205,7 @@ class WaylandKeyboardPart(AbstractKeyboard):
                 "right": (self._ecodes.KEY_RIGHT, ""),
                 "select": (self._ecodes.KEY_SELECT, ""),
                 "up": (self._ecodes.KEY_UP, ""),
+
                 # --- Function keys ---
                 "f1": (self._ecodes.KEY_F1, ""),
                 "f2": (self._ecodes.KEY_F2, ""),
@@ -227,6 +231,7 @@ class WaylandKeyboardPart(AbstractKeyboard):
                 "f22": (self._ecodes.KEY_F22, ""),
                 "f23": (self._ecodes.KEY_F23, ""),
                 "f24": (self._ecodes.KEY_F24, ""),
+
                 # --- Numpad ---
                 "add": (self._ecodes.KEY_KPPLUS, ""),
                 "decimal": (key_decimal, ""),
@@ -244,6 +249,7 @@ class WaylandKeyboardPart(AbstractKeyboard):
                 "num9": (self._ecodes.KEY_KP9, ""),
                 "numlock": (self._ecodes.KEY_NUMLOCK, ""),
                 "subtract": (self._ecodes.KEY_KPMINUS, ""),
+
                 # --- Media / system keys ---
                 "nexttrack": (self._ecodes.KEY_NEXTSONG, ""),
                 "pause": (self._ecodes.KEY_PAUSE, ""),
@@ -260,6 +266,7 @@ class WaylandKeyboardPart(AbstractKeyboard):
                 "volumedown": (self._ecodes.KEY_VOLUMEDOWN, ""),
                 "volumemute": (self._ecodes.KEY_MUTE, ""),
                 "volumeup": (self._ecodes.KEY_VOLUMEUP, ""),
+
                 # --- Browser keys (not implemented) ---
                 # "browserback"
                 # "browserfavorites"
@@ -268,6 +275,7 @@ class WaylandKeyboardPart(AbstractKeyboard):
                 # "browserrefresh"
                 # "browsersearch"
                 # "browserstop"
+
                 # --- Other specials (not implemented or rarely used) ---
                 # "hanguel"
                 # "hangeul"

@@ -208,6 +208,9 @@ class TestWaylandKeyboardPartKeyMapping:
             "altleft",
             "altright",
             "altgr",
+            "win",
+            "super",
+            "meta",
         ]
 
         for mod in modifiers:

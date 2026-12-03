@@ -332,130 +332,133 @@ class WindowsKeyboard(AbstractKeyboard):
         # ------------------------------------------------------------------
         # Extra mapping for keys not covered by all_keys (organized by category)
         # ------------------------------------------------------------------
-        self._char_map.update({
+        self._char_map.update(
+            {
+                # --- Control keys ---
+                "\t":            (self._get_scancode("TAB"), ""),
+                "\n":            (self._get_scancode("RETURN"), ""),
+                "\r":            (self._get_scancode("RETURN"), ""),
+                "\b":            (self._get_scancode("BACK"), ""),
+                " ":             (self._get_scancode("SPACE"), ""),
+                "alt":           (self._get_scancode("MENU"), ""),
+                "altgr":         (self._get_scancode("RMENU"), ""),
+                "altleft":       (self._get_scancode("LMENU"), ""),
+                "altright":      (self._get_scancode("RMENU"), ""),
+                "backspace":     (self._get_scancode("BACK"), ""),
+                "capslock":      (self._get_scancode("CAPITAL"), ""),
+                "ctrl":          (self._get_scancode("CONTROL"), ""),
+                "ctrlleft":      (self._get_scancode("LCONTROL"), ""),
+                "ctrlright":     (self._get_scancode("RCONTROL"), ""),
+                "del":           (self._get_scancode("DELETE"), ""),
+                "delete":        (self._get_scancode("DELETE"), ""),
+                "enter":         (self._get_scancode("RETURN"), ""),
+                "esc":           (self._get_scancode("ESCAPE"), ""),
+                "escape":        (self._get_scancode("ESCAPE"), ""),
+                "help":          (self._get_scancode("HELP"), ""),
+                "meta":          (self._get_scancode("LWIN"), ""),   # alias for win
+                "option":        (self._get_scancode("MENU"), ""),   # alias for alt
+                "optionleft":    (self._get_scancode("LMENU"), ""),  # alias for altleft
+                "optionright":   (self._get_scancode("RMENU"), ""),  # alias for altright
+                "return":        (self._get_scancode("RETURN"), ""),
+                "shift":         (self._get_scancode("SHIFT"), ""),
+                "shiftleft":     (self._get_scancode("LSHIFT"), ""),
+                "shiftright":    (self._get_scancode("RSHIFT"), ""),
+                "space":         (self._get_scancode("SPACE"), ""),
+                "super":         (self._get_scancode("LWIN"), ""),   # alias for win
+                "tab":           (self._get_scancode("TAB"), ""),
+                "win":           (self._get_scancode("LWIN"), ""),
+                "winleft":       (self._get_scancode("LWIN"), ""),
+                "winright":      (self._get_scancode("RWIN"), ""),
 
-            # --- Control keys ---
-            "\t":            (self._get_scancode("TAB"), ""),
-            "\n":            (self._get_scancode("RETURN"), ""),
-            "\r":            (self._get_scancode("RETURN"), ""),
-            "\b":            (self._get_scancode("BACK"), ""),
-            " ":             (self._get_scancode("SPACE"), ""),
-            "alt":           (self._get_scancode("MENU"), ""),
-            "altgr":         (self._get_scancode("RMENU"), ""),
-            "altleft":       (self._get_scancode("LMENU"), ""),
-            "altright":      (self._get_scancode("RMENU"), ""),
-            "backspace":     (self._get_scancode("BACK"), ""),
-            "capslock":      (self._get_scancode("CAPITAL"), ""),
-            "ctrl":          (self._get_scancode("CONTROL"), ""),
-            "ctrlleft":      (self._get_scancode("LCONTROL"), ""),
-            "ctrlright":     (self._get_scancode("RCONTROL"), ""),
-            "del":           (self._get_scancode("DELETE"), ""),
-            "delete":        (self._get_scancode("DELETE"), ""),
-            "enter":         (self._get_scancode("RETURN"), ""),
-            "esc":           (self._get_scancode("ESCAPE"), ""),
-            "escape":        (self._get_scancode("ESCAPE"), ""),
-            "help":          (self._get_scancode("HELP"), ""),
-            "return":        (self._get_scancode("RETURN"), ""),
-            "shift":         (self._get_scancode("SHIFT"), ""),
-            "shiftleft":     (self._get_scancode("LSHIFT"), ""),
-            "shiftright":    (self._get_scancode("RSHIFT"), ""),
-            "space":         (self._get_scancode("SPACE"), ""),
-            "tab":           (self._get_scancode("TAB"), ""),
-            "win":           (self._get_scancode("LWIN"), ""),
-            "winleft":       (self._get_scancode("LWIN"), ""),
-            "winright":      (self._get_scancode("RWIN"), ""),
-            "option":        (self._get_scancode("MENU"), ""),   # alias for alt
-            "optionleft":    (self._get_scancode("LMENU"), ""),  # alias for altleft
-            "optionright":   (self._get_scancode("RMENU"), ""),  # alias for altright
+                # --- Navigation keys ---
+                "down":       (self._get_scancode("DOWN"), ""),
+                "end":        (self._get_scancode("END"), ""),
+                "final":      (self._get_scancode("END"), ""),
+                "home":       (self._get_scancode("HOME"), ""),
+                "left":       (self._get_scancode("LEFT"), ""),
+                "pagedown":   (self._get_scancode("NEXT"), ""),
+                "pageup":     (self._get_scancode("PRIOR"), ""),
+                "pgdn":       (self._get_scancode("NEXT"), ""),
+                "pgup":       (self._get_scancode("PRIOR"), ""),
+                "right":      (self._get_scancode("RIGHT"), ""),
+                "up":         (self._get_scancode("UP"), ""),
 
-            # --- Navigation keys ---
-            "down":       (self._get_scancode("DOWN"), ""),
-            "end":        (self._get_scancode("END"), ""),
-            "final":      (self._get_scancode("END"), ""),
-            "home":       (self._get_scancode("HOME"), ""),
-            "left":       (self._get_scancode("LEFT"), ""),
-            "pagedown":   (self._get_scancode("NEXT"), ""),
-            "pageup":     (self._get_scancode("PRIOR"), ""),
-            "pgdn":       (self._get_scancode("NEXT"), ""),
-            "pgup":       (self._get_scancode("PRIOR"), ""),
-            "right":      (self._get_scancode("RIGHT"), ""),
-            "up":         (self._get_scancode("UP"), ""),
+                # --- Function keys ---
+                "f1":    (self._get_scancode("F1"), ""),
+                "f2":    (self._get_scancode("F2"), ""),
+                "f3":    (self._get_scancode("F3"), ""),
+                "f4":    (self._get_scancode("F4"), ""),
+                "f5":    (self._get_scancode("F5"), ""),
+                "f6":    (self._get_scancode("F6"), ""),
+                "f7":    (self._get_scancode("F7"), ""),
+                "f8":    (self._get_scancode("F8"), ""),
+                "f9":    (self._get_scancode("F9"), ""),
+                "f10":   (self._get_scancode("F10"), ""),
+                "f11":   (self._get_scancode("F11"), ""),
+                "f12":   (self._get_scancode("F12"), ""),
+                "f13":   (self._get_scancode("F13"), ""),
+                "f14":   (self._get_scancode("F14"), ""),
+                "f15":   (self._get_scancode("F15"), ""),
+                "f16":   (self._get_scancode("F16"), ""),
+                "f17":   (self._get_scancode("F17"), ""),
+                "f18":   (self._get_scancode("F18"), ""),
+                "f19":   (self._get_scancode("F19"), ""),
+                "f20":   (self._get_scancode("F20"), ""),
+                "f21":   (self._get_scancode("F21"), ""),
+                "f22":   (self._get_scancode("F22"), ""),
+                "f23":   (self._get_scancode("F23"), ""),
+                "f24":   (self._get_scancode("F24"), ""),
 
-            # --- Function keys ---
-            "f1":    (self._get_scancode("F1"), ""),
-            "f2":    (self._get_scancode("F2"), ""),
-            "f3":    (self._get_scancode("F3"), ""),
-            "f4":    (self._get_scancode("F4"), ""),
-            "f5":    (self._get_scancode("F5"), ""),
-            "f6":    (self._get_scancode("F6"), ""),
-            "f7":    (self._get_scancode("F7"), ""),
-            "f8":    (self._get_scancode("F8"), ""),
-            "f9":    (self._get_scancode("F9"), ""),
-            "f10":   (self._get_scancode("F10"), ""),
-            "f11":   (self._get_scancode("F11"), ""),
-            "f12":   (self._get_scancode("F12"), ""),
-            "f13":   (self._get_scancode("F13"), ""),
-            "f14":   (self._get_scancode("F14"), ""),
-            "f15":   (self._get_scancode("F15"), ""),
-            "f16":   (self._get_scancode("F16"), ""),
-            "f17":   (self._get_scancode("F17"), ""),
-            "f18":   (self._get_scancode("F18"), ""),
-            "f19":   (self._get_scancode("F19"), ""),
-            "f20":   (self._get_scancode("F20"), ""),
-            "f21":   (self._get_scancode("F21"), ""),
-            "f22":   (self._get_scancode("F22"), ""),
-            "f23":   (self._get_scancode("F23"), ""),
-            "f24":   (self._get_scancode("F24"), ""),
+                # --- Numpad ---
+                "add":         (self._get_scancode("ADD"), ""),
+                "decimal":     (self._get_scancode("DECIMAL"), ""),
+                "divide":      (self._get_scancode("DIVIDE"), ""),
+                "multiply":    (self._get_scancode("MULTIPLY"), ""),
+                "num0":        (self._get_scancode("NUMPAD0"), ""),
+                "num1":        (self._get_scancode("NUMPAD1"), ""),
+                "num2":        (self._get_scancode("NUMPAD2"), ""),
+                "num3":        (self._get_scancode("NUMPAD3"), ""),
+                "num4":        (self._get_scancode("NUMPAD4"), ""),
+                "num5":        (self._get_scancode("NUMPAD5"), ""),
+                "num6":        (self._get_scancode("NUMPAD6"), ""),
+                "num7":        (self._get_scancode("NUMPAD7"), ""),
+                "num8":        (self._get_scancode("NUMPAD8"), ""),
+                "num9":        (self._get_scancode("NUMPAD9"), ""),
+                "numlock":     (self._get_scancode("NUMLOCK"), ""),
+                "separator":   (self._get_scancode("SEPARATOR"), ""),
+                "subtract":    (self._get_scancode("SUBTRACT"), ""),
 
-            # --- Numpad ---
-            "add":         (self._get_scancode("ADD"), ""),
-            "decimal":     (self._get_scancode("DECIMAL"), ""),
-            "divide":      (self._get_scancode("DIVIDE"), ""),
-            "multiply":    (self._get_scancode("MULTIPLY"), ""),
-            "num0":        (self._get_scancode("NUMPAD0"), ""),
-            "num1":        (self._get_scancode("NUMPAD1"), ""),
-            "num2":        (self._get_scancode("NUMPAD2"), ""),
-            "num3":        (self._get_scancode("NUMPAD3"), ""),
-            "num4":        (self._get_scancode("NUMPAD4"), ""),
-            "num5":        (self._get_scancode("NUMPAD5"), ""),
-            "num6":        (self._get_scancode("NUMPAD6"), ""),
-            "num7":        (self._get_scancode("NUMPAD7"), ""),
-            "num8":        (self._get_scancode("NUMPAD8"), ""),
-            "num9":        (self._get_scancode("NUMPAD9"), ""),
-            "numlock":     (self._get_scancode("NUMLOCK"), ""),
-            "separator":   (self._get_scancode("SEPARATOR"), ""),
-            "subtract":    (self._get_scancode("SUBTRACT"), ""),
+                # --- Media / system keys ---
+                "apps":         (self._get_scancode("APPS"), ""),
+                "insert":       (self._get_scancode("INSERT"), ""),
+                "select":       (self._get_scancode("SELECT"), ""),
+                "pause":        (self._get_scancode("PAUSE"), ""),
+                "print":        (self._get_scancode("SNAPSHOT"), ""),
+                "printscreen":  (self._get_scancode("SNAPSHOT"), ""),
+                "prntscrn":     (self._get_scancode("SNAPSHOT"), ""),
+                "prtsc":        (self._get_scancode("SNAPSHOT"), ""),
+                "prtscr":       (self._get_scancode("SNAPSHOT"), ""),
+                "scrolllock":   (self._get_scancode("SCROLL"), ""),
+                "execute":      (self._get_scancode("EXECUTE"), ""),
 
-            # --- Media / system keys ---
-            "apps":         (self._get_scancode("APPS"), ""),
-            "insert":       (self._get_scancode("INSERT"), ""),
-            "select":       (self._get_scancode("SELECT"), ""),
-            "pause":        (self._get_scancode("PAUSE"), ""),
-            "print":        (self._get_scancode("SNAPSHOT"), ""),
-            "printscreen":  (self._get_scancode("SNAPSHOT"), ""),
-            "prntscrn":     (self._get_scancode("SNAPSHOT"), ""),
-            "prtsc":        (self._get_scancode("SNAPSHOT"), ""),
-            "prtscr":       (self._get_scancode("SNAPSHOT"), ""),
-            "scrolllock":   (self._get_scancode("SCROLL"), ""),
-            "execute":      (self._get_scancode("EXECUTE"), ""),
+                # --- Browser keys (not implemented) ---
+                "browserback":        (self._get_scancode("BROWSER_BACK"), ""),
+                "browserfavorites":   (self._get_scancode("BROWSER_FAVORITES"), ""),
+                "browserforward":     (self._get_scancode("BROWSER_FORWARD"), ""),
+                "browserhome":        (self._get_scancode("BROWSER_HOME"), ""),
+                "browserrefresh":     (self._get_scancode("BROWSER_REFRESH"), ""),
+                "browsersearch":      (self._get_scancode("BROWSER_SEARCH"), ""),
+                "browserstop":        (self._get_scancode("BROWSER_STOP"), ""),
 
-            # --- Browser keys (not implemented) ---
-            "browserback":        (self._get_scancode("BROWSER_BACK"), ""),
-            "browserfavorites":   (self._get_scancode("BROWSER_FAVORITES"), ""),
-            "browserforward":     (self._get_scancode("BROWSER_FORWARD"), ""),
-            "browserhome":        (self._get_scancode("BROWSER_HOME"), ""),
-            "browserrefresh":     (self._get_scancode("BROWSER_REFRESH"), ""),
-            "browsersearch":      (self._get_scancode("BROWSER_SEARCH"), ""),
-            "browserstop":        (self._get_scancode("BROWSER_STOP"), ""),
-
-            # --- Other specials (not implemented or rarely used) ---
-            # "hanguel"
-            # "hangeul"
-            # "hanja"
-            # "hiragana"
-            # "kana"
-            # "yen"
-        })
+                # --- Other specials (not implemented or rarely used) ---
+                # "hanguel"
+                # "hangeul"
+                # "hanja"
+                # "hiragana"
+                # "kana"
+                # "yen"
+            }
+        )
 
     def _is_legacy(self):
         if self._legacy_mode is None:

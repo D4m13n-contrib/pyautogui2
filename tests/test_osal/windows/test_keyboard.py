@@ -306,6 +306,9 @@ class TestKeyboardMappingsAndLayout:
 
     def test_key_is_mapped_true_false(self, windows_keyboard):
         assert windows_keyboard.key_is_mapped("a")
+        assert windows_keyboard.key_is_mapped("win")
+        assert windows_keyboard.key_is_mapped("super")
+        assert windows_keyboard.key_is_mapped("meta")
         assert not windows_keyboard.key_is_mapped("z_not_mapped")
 
     def test_get_layout_success(self, windows_keyboard):

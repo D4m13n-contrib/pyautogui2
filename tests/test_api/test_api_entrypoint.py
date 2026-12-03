@@ -52,6 +52,8 @@ class TestModuleStructure:
         # Key names
         assert hasattr(pyautogui2, "KEY_NAMES")
         assert isinstance(pyautogui2.KEY_NAMES, (list, tuple))
+        assert "super" in pyautogui2.KEY_NAMES
+        assert "meta" in pyautogui2.KEY_NAMES
 
     def test_types_exposed(self, pyautogui_mocked):
         """Ensure Point and Size types are exposed."""

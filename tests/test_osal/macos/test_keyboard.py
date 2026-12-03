@@ -198,6 +198,10 @@ class TestKeyboardMappingsAndLayout:
 
     def test_key_is_mapped_true_false(self, macos_keyboard):
         assert macos_keyboard.key_is_mapped("a")
+        assert macos_keyboard.key_is_mapped("win")
+        assert macos_keyboard.key_is_mapped("super")
+        assert macos_keyboard.key_is_mapped("meta")
+        assert macos_keyboard.key_is_mapped("command")
         assert not macos_keyboard.key_is_mapped("z_not_mapped")
 
     def test_get_layout_success_and_failure(self, macos_keyboard):

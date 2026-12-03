@@ -119,8 +119,8 @@ class PointerController(AbstractPointerController):
         This is a singledispatch method that routes different input types to
         specialized handlers. Supports:
         - Separate x/y integers,
-        - Coords namedtuple,
-        - (x, y) tuple,
+        - Coords dataclass,
+        - (x, y) or (x, y, w, h) tuple (including Point and Box),
         - Image filename (locates on screen).
 
         Args:
@@ -196,7 +196,7 @@ class PointerController(AbstractPointerController):
 
     @_normalize_coords.register
     def _(self, coords: Coords, _ = None) -> CoordsNormalized:
-        """Handle Coords namedtuple input.
+        """Handle Coords dataclass input.
 
         Args:
             coords: Coords object with .x and .y attributes.

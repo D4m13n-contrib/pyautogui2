@@ -233,135 +233,138 @@ class MacOSKeyboard(AbstractKeyboard):
         # ------------------------------------------------------------------
         # Extra mapping for keys not covered by all_keys (organized by category)
         # ------------------------------------------------------------------
-        self._char_map.update({
+        self._char_map.update(
+            {
+                # --- Control keys ---
+                "\t":            (self._get_keycode("Tab"), ""),
+                "\n":            (self._get_keycode("Return"), ""),
+                "\r":            (self._get_keycode("Return"), ""),
+                "\b":            (self._get_keycode("Delete"), ""),        # Delete, which is "Backspace" on MacOS
+                " ":             (self._get_keycode("Space"), ""),
+                "alt":           (self._get_keycode("Option"), ""),
+                "altgr":         (self._get_keycode("RightOption"), ""),
+                "altleft":       (self._get_keycode("Option"), ""),
+                "altright":      (self._get_keycode("RightOption"), ""),
+                "backspace":     (self._get_keycode("Delete"), ""),        # Delete, which is "Backspace" on MacOS
+                "capslock":      (self._get_keycode("CapsLock"), ""),
+                "command":       (self._get_keycode("Command"), ""),
+                "commandleft":   (self._get_keycode("Command"), ""),
+                "commandright":  (self._get_keycode("RightCommand"), ""),
+                "ctrl":          (self._get_keycode("Control"), ""),
+                "ctrlleft":      (self._get_keycode("Control"), ""),
+                "ctrlright":     (self._get_keycode("RightControl"), ""),
+                "del":           (self._get_keycode("ForwardDelete"), ""),
+                "delete":        (self._get_keycode("ForwardDelete"), ""),
+                "enter":         (self._get_keycode("Return"), ""),
+                "esc":           (self._get_keycode("Escape"), ""),
+                "escape":        (self._get_keycode("Escape"), ""),
+                "help":          (self._get_keycode("Help"), ""),
+                "meta":          (self._get_keycode("Command"), ""),       # alias for command
+                "option":        (self._get_keycode("Option"), ""),
+                "optionleft":    (self._get_keycode("Option"), ""),
+                "optionright":   (self._get_keycode("RightOption"), ""),
+                "return":        (self._get_keycode("Return"), ""),
+                "shift":         (self._get_keycode("Shift"), ""),
+                "shiftleft":     (self._get_keycode("Shift"), ""),
+                "shiftright":    (self._get_keycode("RightShift"), ""),
+                "space":         (self._get_keycode("Space"), ""),
+                "super":         (self._get_keycode("Command"), ""),       # alias for command
+                "tab":           (self._get_keycode("Tab"), ""),
+                "win":           (self._get_keycode("Command"), ""),       # alias for command
+                "winleft":       (self._get_keycode("Command"), ""),       # alias for commandleft
+                "winright":      (self._get_keycode("RightCommand"), ""),  # alias for commandright
 
-            # --- Control keys ---
-            "\t":            (self._get_keycode("Tab"), ""),
-            "\n":            (self._get_keycode("Return"), ""),
-            "\r":            (self._get_keycode("Return"), ""),
-            "\b":            (self._get_keycode("Delete"), ""),     # Delete, which is "Backspace" on MacOS
-            " ":             (self._get_keycode("Space"), ""),
-            "alt":           (self._get_keycode("Option"), ""),
-            "altgr":         (self._get_keycode("RightOption"), ""),
-            "altleft":       (self._get_keycode("Option"), ""),
-            "altright":      (self._get_keycode("RightOption"), ""),
-            "backspace":     (self._get_keycode("Delete"), ""),     # Delete, which is "Backspace" on MacOS
-            "capslock":      (self._get_keycode("CapsLock"), ""),
-            "ctrl":          (self._get_keycode("Control"), ""),
-            "ctrlleft":      (self._get_keycode("Control"), ""),
-            "ctrlright":     (self._get_keycode("RightControl"), ""),
-            "del":           (self._get_keycode("ForwardDelete"), ""),
-            "delete":        (self._get_keycode("ForwardDelete"), ""),
-            "enter":         (self._get_keycode("Return"), ""),
-            "esc":           (self._get_keycode("Escape"), ""),
-            "escape":        (self._get_keycode("Escape"), ""),
-            "help":          (self._get_keycode("Help"), ""),
-            "return":        (self._get_keycode("Return"), ""),
-            "shift":         (self._get_keycode("Shift"), ""),
-            "shiftleft":     (self._get_keycode("Shift"), ""),
-            "shiftright":    (self._get_keycode("RightShift"), ""),
-            "space":         (self._get_keycode("Space"), ""),
-            "tab":           (self._get_keycode("Tab"), ""),
-            "command":       (self._get_keycode("Command"), ""),
-            "commandleft":   (self._get_keycode("Command"), ""),
-            "commandright":  (self._get_keycode("RightCommand"), ""),
-            "win":           (self._get_keycode("Command"), ""),        # alias for command
-            "winleft":       (self._get_keycode("Command"), ""),        # alias for commandleft
-            "winright":      (self._get_keycode("RightCommand"), ""),   # alias for commandright
-            "option":        (self._get_keycode("Option"), ""),
-            "optionleft":    (self._get_keycode("Option"), ""),
-            "optionright":   (self._get_keycode("RightOption"), ""),
+                # --- Navigation keys ---
+                "down":       (self._get_keycode("DownArrow"), ""),
+                "end":        (self._get_keycode("End"), ""),
+                "final":      (self._get_keycode("End"), ""),
+                "home":       (self._get_keycode("Home"), ""),
+                "left":       (self._get_keycode("LeftArrow"), ""),
+                "pagedown":   (self._get_keycode("PageDown"), ""),
+                "pageup":     (self._get_keycode("PageUp"), ""),
+                "pgdn":       (self._get_keycode("PageDown"), ""),
+                "pgup":       (self._get_keycode("PageUp"), ""),
+                "right":      (self._get_keycode("RightArrow"), ""),
+                "up":         (self._get_keycode("UpArrow"), ""),
 
-            # --- Navigation keys ---
-            "down":       (self._get_keycode("DownArrow"), ""),
-            "end":        (self._get_keycode("End"), ""),
-            "final":      (self._get_keycode("End"), ""),
-            "home":       (self._get_keycode("Home"), ""),
-            "left":       (self._get_keycode("LeftArrow"), ""),
-            "pagedown":   (self._get_keycode("PageDown"), ""),
-            "pageup":     (self._get_keycode("PageUp"), ""),
-            "pgdn":       (self._get_keycode("PageDown"), ""),
-            "pgup":       (self._get_keycode("PageUp"), ""),
-            "right":      (self._get_keycode("RightArrow"), ""),
-            "up":         (self._get_keycode("UpArrow"), ""),
+                # --- Function keys ---
+                "f1":    (self._get_keycode("F1"), ""),
+                "f2":    (self._get_keycode("F2"), ""),
+                "f3":    (self._get_keycode("F3"), ""),
+                "f4":    (self._get_keycode("F4"), ""),
+                "f5":    (self._get_keycode("F5"), ""),
+                "f6":    (self._get_keycode("F6"), ""),
+                "f7":    (self._get_keycode("F7"), ""),
+                "f8":    (self._get_keycode("F8"), ""),
+                "f9":    (self._get_keycode("F9"), ""),
+                "f10":   (self._get_keycode("F10"), ""),
+                "f11":   (self._get_keycode("F11"), ""),
+                "f12":   (self._get_keycode("F12"), ""),
+                "f13":   (self._get_keycode("F13"), ""),
+                "f14":   (self._get_keycode("F14"), ""),
+                "f15":   (self._get_keycode("F15"), ""),
+                "f16":   (self._get_keycode("F16"), ""),
+                "f17":   (self._get_keycode("F17"), ""),
+                "f18":   (self._get_keycode("F18"), ""),
+                "f19":   (self._get_keycode("F19"), ""),
+                "f20":   (self._get_keycode("F20"), ""),
+                "f21":   (self._get_keycode("F21"), ""),
+                "f22":   (self._get_keycode("F22"), ""),
+                "f23":   (self._get_keycode("F23"), ""),
+                "f24":   (self._get_keycode("F24"), ""),
 
-            # --- Function keys ---
-            "f1":    (self._get_keycode("F1"), ""),
-            "f2":    (self._get_keycode("F2"), ""),
-            "f3":    (self._get_keycode("F3"), ""),
-            "f4":    (self._get_keycode("F4"), ""),
-            "f5":    (self._get_keycode("F5"), ""),
-            "f6":    (self._get_keycode("F6"), ""),
-            "f7":    (self._get_keycode("F7"), ""),
-            "f8":    (self._get_keycode("F8"), ""),
-            "f9":    (self._get_keycode("F9"), ""),
-            "f10":   (self._get_keycode("F10"), ""),
-            "f11":   (self._get_keycode("F11"), ""),
-            "f12":   (self._get_keycode("F12"), ""),
-            "f13":   (self._get_keycode("F13"), ""),
-            "f14":   (self._get_keycode("F14"), ""),
-            "f15":   (self._get_keycode("F15"), ""),
-            "f16":   (self._get_keycode("F16"), ""),
-            "f17":   (self._get_keycode("F17"), ""),
-            "f18":   (self._get_keycode("F18"), ""),
-            "f19":   (self._get_keycode("F19"), ""),
-            "f20":   (self._get_keycode("F20"), ""),
-            "f21":   (self._get_keycode("F21"), ""),
-            "f22":   (self._get_keycode("F22"), ""),
-            "f23":   (self._get_keycode("F23"), ""),
-            "f24":   (self._get_keycode("F24"), ""),
+                # --- Numpad ---
+                "add":         (self._get_keycode("KeypadPlus"), ""),
+                "decimal":     (self._get_keycode("KeypadDecimal"), ""),
+                "divide":      (self._get_keycode("KeypadDivide"), ""),
+                "multiply":    (self._get_keycode("KeypadMultiply"), ""),
+                "num0":        (self._get_keycode("Keypad0"), ""),
+                "num1":        (self._get_keycode("Keypad1"), ""),
+                "num2":        (self._get_keycode("Keypad2"), ""),
+                "num3":        (self._get_keycode("Keypad3"), ""),
+                "num4":        (self._get_keycode("Keypad4"), ""),
+                "num5":        (self._get_keycode("Keypad5"), ""),
+                "num6":        (self._get_keycode("Keypad6"), ""),
+                "num7":        (self._get_keycode("Keypad7"), ""),
+                "num8":        (self._get_keycode("Keypad8"), ""),
+                "num9":        (self._get_keycode("Keypad9"), ""),
+                "numlock":     (self._get_keycode("NumLock"), ""),
+                "separator":   (self._get_keycode("KeypadComma"), ""),
+                "subtract":    (self._get_keycode("KeypadMinus"), ""),
 
-            # --- Numpad ---
-            "add":         (self._get_keycode("KeypadPlus"), ""),
-            "decimal":     (self._get_keycode("KeypadDecimal"), ""),
-            "divide":      (self._get_keycode("KeypadDivide"), ""),
-            "multiply":    (self._get_keycode("KeypadMultiply"), ""),
-            "num0":        (self._get_keycode("Keypad0"), ""),
-            "num1":        (self._get_keycode("Keypad1"), ""),
-            "num2":        (self._get_keycode("Keypad2"), ""),
-            "num3":        (self._get_keycode("Keypad3"), ""),
-            "num4":        (self._get_keycode("Keypad4"), ""),
-            "num5":        (self._get_keycode("Keypad5"), ""),
-            "num6":        (self._get_keycode("Keypad6"), ""),
-            "num7":        (self._get_keycode("Keypad7"), ""),
-            "num8":        (self._get_keycode("Keypad8"), ""),
-            "num9":        (self._get_keycode("Keypad9"), ""),
-            "numlock":     (self._get_keycode("NumLock"), ""),
-            "separator":   (self._get_keycode("KeypadComma"), ""),
-            "subtract":    (self._get_keycode("KeypadMinus"), ""),
+                # --- Media / system keys ---
+                "apps":   (self._get_keycode("ContextMenu"), ""),
 
-            # --- Media / system keys ---
-            "apps":   (self._get_keycode("ContextMenu"), ""),
+                # --- Not implemented on MacOS ---
+                # "insert"
+                # "select"
+                # "pause"
+                # "print"
+                # "printscreen"
+                # "prntscrn"
+                # "prtsc"
+                # "prtscr"
+                # "scrolllock"
+                # "execute"
 
-            # --- Not implemented on MacOS ---
-            # "insert"
-            # "select"
-            # "pause"
-            # "print"
-            # "printscreen"
-            # "prntscrn"
-            # "prtsc"
-            # "prtscr"
-            # "scrolllock"
-            # "execute"
+                # --- Browser keys (not implemented) ---
+                # "browserback"
+                # "browserfavorites"
+                # "browserforward"
+                # "browserhome"
+                # "browserrefresh"
+                # "browsersearch"
+                # "browserstop"
 
-            # --- Browser keys (not implemented) ---
-            # "browserback"
-            # "browserfavorites"
-            # "browserforward"
-            # "browserhome"
-            # "browserrefresh"
-            # "browsersearch"
-            # "browserstop"
-
-            # --- Other specials (not implemented or rarely used) ---
-            # "hanguel"
-            # "hangeul"
-            # "hanja"
-            # "hiragana"
-            # "kana"
-            # "yen"
-        })
+                # --- Other specials (not implemented or rarely used) ---
+                # "hanguel"
+                # "hangeul"
+                # "hanja"
+                # "hiragana"
+                # "kana"
+                # "yen"
+            }
+        )
 
     def _get_keycode(self, key: str) -> KeyCode:
         """Return the MacOS virtual keycode for the given key name or single character."""

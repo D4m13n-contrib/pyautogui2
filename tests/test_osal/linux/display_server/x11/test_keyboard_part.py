@@ -186,7 +186,7 @@ class TestX11KeyboardPartKeyMapping:
 
     def test_key_is_mapped_returns_true_for_special_keys(self, linux_ds_x11_keyboard):
         """key_is_mapped() returns True for special keys."""
-        special_keys = ["enter", "shift", "ctrl", "alt", "escape", "tab"]
+        special_keys = ["enter", "shift", "ctrl", "alt", "escape", "tab", "win", "super", "meta"]
 
         for key in special_keys:
             assert linux_ds_x11_keyboard.key_is_mapped(key) is True

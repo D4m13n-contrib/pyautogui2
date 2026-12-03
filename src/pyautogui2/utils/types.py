@@ -2,7 +2,10 @@
 
 from dataclasses import dataclass
 from enum import Enum
+from pathlib import Path
 from typing import NamedTuple
+
+from PIL import Image as PILImage
 
 
 class ButtonName(Enum):
@@ -82,18 +85,30 @@ class Box(NamedTuple):
         return self.top + self.height
 
 
+Coord = int | float
+OptionalCoord = Coord | None
 
-ArgCoordX = int | float | None | tuple[int, int] | str
-ArgCoordY = int | float | None
-
-
-Coord = int | float | None
 
 @dataclass
 class Coords:
-    """Coodinates dataclass defines 'x' and 'y' positions."""
-    x: Coord
-    y: Coord
+    """Coordinates dataclass defines 'x' and 'y' positions."""
+    x: OptionalCoord
+    y: OptionalCoord
+
 
 CoordsRect = tuple[Coord, Coord, int, int]
 CoordsNormalized = tuple[int, int]
+
+ArgCoordX = (
+    int
+    | float
+    | None
+    | Coords
+    | CoordsRect
+    | tuple[int, int]
+    | tuple[int, int, int, int]
+    | str
+    | Path
+    | PILImage.Image
+)
+ArgCoordY = int | float | None
